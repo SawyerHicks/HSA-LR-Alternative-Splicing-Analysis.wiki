@@ -1,6 +1,6 @@
 # Welcome to the HSA-LR-Alternative-Splicing-Analysis wiki!
 
-## The groups of scripts in this repository are co-dependent and must be organized in the following format and naming conventions:
+### The groups of scripts in this repository are co-dependent and must be organized in the following format and naming conventions:
 
 Project_Directory/
 
