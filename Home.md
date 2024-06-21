@@ -183,7 +183,7 @@ Calls submit-create-two-group-PSI-plots.sbatch
 ## create-two-group-PSI-plots.py
 
 This script reads in tsv output files from the previous step, generates a new sub folder, and creates seaborn dot plots for each observed event from the table separated by condition.
-
+![](https://github.com/user-attachments/files/15931841/Mbnl1_chr3_60522103_60522157_FDR0.0_AbsIncLevelDifference0.353.pdf)
 [Mbnl1_chr3_60522103_60522157_FDR0.0_AbsIncLevelDifference0.353.pdf](https://github.com/user-attachments/files/15931841/Mbnl1_chr3_60522103_60522157_FDR0.0_AbsIncLevelDifference0.353.pdf)
 
 
