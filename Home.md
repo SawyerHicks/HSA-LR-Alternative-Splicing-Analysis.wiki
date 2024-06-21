@@ -120,15 +120,71 @@ And Johns Hopkin's HISAT2 > STRINGTIE > prepDE.py tutorial https://ccb.jhu.edu/s
 ## STEP 4
 
 ## data_runner_rMATS.sh
+
+Calls rmats-turbo, submitting comparisons individually to HPCC. 
+
+Input for rmats-turbo are text files containing comma-only-separated files paths with bam file names as inputs per group.
+
 example_condition_A.txt
+
+/PATH/TO/BAM-FILE-1.bam,/PATH/TO/BAM-FILE-2.bam,/PATH/TO/BAM-FILE-3.bam
+
 example_condition_B.txt
+
 example_condition_C.txt
 
-create-two-group-PSI-plots.py
-generate-filter-RMATS-tables.py
-process-RMATS-SE-output.py
-run-gene-count-plots.sbatch
-run-splicing-data-generation.sbatch
-submit-create-two-group-PSI-plots.sbatch
-submit-generate-filter-RMATS-tables.sbatch
-submit-process-RMATS-SE-output.sbatch
+Comparisons are made according to text file input - be sure to change for personal usage.
+
+## SPLICING
+
+## run-splicing-data-generation.sbatch
+
+This script copies skipped exon MATS.JCEC.txt files from RMATS output folders and uses those files as input for downstream scripts.
+
+## submit-process-RMATS-SE-output.sbatch
+
+Calls process-RMATS-SE-output.py
+
+## process-RMATS-SE-output.py
+
+This script processes the output of the RMATS SE analysis. Specifically from SE.MATS.JC.txt or SE.MATS.JCEC.txt. 
+First it reads in the txt file as a pandas DataFrame and splits columns by tab and by comma. 
+It uses the function separate_and_rename_columns to split the columns and rename them. 
+Then it calculates the absolute value of the IncLevelDifference column and creates a new column AbsIncLevelDifference. 
+Then it removes the ID column from the table. 
+Then it creates a new 'Unify' column and appends it to the beginning of the table. 
+Finally it saves the processed DataFrame to a new file.
+
+## submit-generate-filter-RMATS-tables.sbatch
+
+Calls generate-filter-RMATS-tables.py
+
+## generate-filter-RMATS-tables.py
+
+This script reads in files produced by process-RMATS-SE-output.py. 
+First, it reads in the file as a pandas DataFrame. 
+Then it creates a list of FDR values and a list of AbsIncLevelDifference values. 
+Then it creates a list of lists to store the summary data. 
+Then it loops through the FDR values and the AbsIncLevelDifference values. 
+For each combination of FDR and AbsIncLevelDifference, it filters the DataFrame to only include rows that meet the criteria. 
+Then it saves the filtered DataFrame to a new csv file. 
+Then it appends the FDR, AbsIncLevelDifference, and number of remaining events to the summary data list. 
+Then it creates a DataFrame from the summary data list. 
+Then it creates a PDF file and saves the summary table to it. 
+
+Usage: python generate-filter-RMATS-tables.py SE.MATS.JCEC_processed.tsv
+
+Output: SE.MATS.JCEC_processed_FDR_X_AbsIncLevelDiff_X.tsv 
+
+## submit-create-two-group-PSI-plots.sbatch
+
+Calls submit-create-two-group-PSI-plots.sbatch
+
+## create-two-group-PSI-plots.py
+
+
+
+
+
+
+
