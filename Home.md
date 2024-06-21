@@ -29,9 +29,13 @@ Project_Directory
 │   ├── submit-generate-filter-RMATS-tables.sbatch
 │   └── submit-process-RMATS-SE-output.sbatch
 └── STRINGTIE
-    ├── data_runner_STRINGTIE.sh
-    ├── stringtie_assemble_transcripts.sbatch
-    └── stringtie_merge.sbatch
+|    ├── data_runner_STRINGTIE.sh
+|    ├── stringtie_assemble_transcripts.sbatch
+|    └── stringtie_merge.sbatch
+└── DESEQ2
+    ├── run-DESEQ2.sh
+    ├── pheno_data.csv
+    └── deseq2_analysis.R
 ```
 
 ## Please read prior to running the workflow. The following provides a walk-through of the purpose and the input/output of each script, in order of execution. Some modifications of certain files are required to properly process your own RNA-seq data using these scripts.
