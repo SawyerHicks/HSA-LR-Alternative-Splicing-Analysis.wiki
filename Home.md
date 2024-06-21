@@ -148,12 +148,7 @@ Calls process-RMATS-SE-output.py
 ## process-RMATS-SE-output.py
 
 This script processes the output of the RMATS SE analysis. Specifically from SE.MATS.JC.txt or SE.MATS.JCEC.txt. 
-First it reads in the txt file as a pandas DataFrame and splits columns by tab and by comma. 
-It uses the function separate_and_rename_columns to split the columns and rename them. 
-Then it calculates the absolute value of the IncLevelDifference column and creates a new column AbsIncLevelDifference. 
-Then it removes the ID column from the table. 
-Then it creates a new 'Unify' column and appends it to the beginning of the table. 
-Finally it saves the processed DataFrame to a new file.
+It reads in the txt file as a pandas DataFrame and splits columns by tab and by comma using the function separate_and_rename_columns to split the columns and rename them. Then it calculates the absolute value of the IncLevelDifference column and creates a new column AbsIncLevelDifference, removes the ID column from the table, creates a new 'Unify' column and appends it to the beginning of the table, and finally it saves the processed DataFrame to a new file.
 
 ## submit-generate-filter-RMATS-tables.sbatch
 
@@ -161,16 +156,7 @@ Calls generate-filter-RMATS-tables.py
 
 ## generate-filter-RMATS-tables.py
 
-This script reads in files produced by process-RMATS-SE-output.py. 
-First, it reads in the file as a pandas DataFrame. 
-Then it creates a list of FDR values and a list of AbsIncLevelDifference values. 
-Then it creates a list of lists to store the summary data. 
-Then it loops through the FDR values and the AbsIncLevelDifference values. 
-For each combination of FDR and AbsIncLevelDifference, it filters the DataFrame to only include rows that meet the criteria. 
-Then it saves the filtered DataFrame to a new csv file. 
-Then it appends the FDR, AbsIncLevelDifference, and number of remaining events to the summary data list. 
-Then it creates a DataFrame from the summary data list. 
-Then it creates a PDF file and saves the summary table to it. 
+This script reads in files produced by process-RMATS-SE-output.py as a pandas DataFrame, creates a list of FDR values and a list of AbsIncLevelDifference values, creates a list of lists to store the summary data, and then it loops through the FDR values and the AbsIncLevelDifference values. For each combination of FDR and AbsIncLevelDifference, it filters the DataFrame to only include rows that meet the criteria. The filtered DataFrame is saved to a new csv file. Then a summary table is made for each given cutoff, by appending the FDR, AbsIncLevelDifference, and number of remaining events to the summary data list, creating a DataFrame from the summary data list, and finally creating a PDF file and saving the summary table to it. 
 
 Usage: python generate-filter-RMATS-tables.py SE.MATS.JCEC_processed.tsv
 
@@ -182,11 +168,7 @@ Calls submit-create-two-group-PSI-plots.sbatch
 
 ## create-two-group-PSI-plots.py
 
-This script reads in tsv output files from the previous step, generates a new sub folder, and creates seaborn dot plots for each observed event from the table separated by condition.
-![](https://github.com/user-attachments/files/15931841/Mbnl1_chr3_60522103_60522157_FDR0.0_AbsIncLevelDifference0.353.pdf)
-[Mbnl1_chr3_60522103_60522157_FDR0.0_AbsIncLevelDifference0.353.pdf](https://github.com/user-attachments/files/15931841/Mbnl1_chr3_60522103_60522157_FDR0.0_AbsIncLevelDifference0.353.pdf)
-
-
+This script reads in tsv output files from the previous step, generates a new sub folder, and creates seaborn dot plots for each observed event from the table separated by condition. User's should note that labeling within the plot must be edited for project specific usage.
 
 
 
