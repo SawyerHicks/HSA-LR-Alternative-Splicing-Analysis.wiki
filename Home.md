@@ -104,12 +104,17 @@ Column 1 contains your sample name that is consistent with the DESEQ2 analysis.
 Column 2 contains the path to the GTF file.
 
 Here's and example:
+
 FVB_WT_3 ../STRINGTIE/SRR7707863.gtf
+
 FVB_WT_2 ../STRINGTIE/SRR7707864.gtf
+
 FVB_WT_1 ../STRINGTIE/SRR7707865.gtf
 
 ### prepDE.py3
+
 See creator's git page here: https://github.com/gpertea/stringtie/blob/master/prepDE.py3
+
 And Johns Hopkin's HISAT2 > STRINGTIE > prepDE.py tutorial https://ccb.jhu.edu/software/stringtie/index.shtml?t=manual
 
 ## STEP 4
